@@ -14,7 +14,7 @@ same files again: `scripts/download_data.py`, `src/data/dataset_loader.py`,
 |---|---|---|---|---|
 | TreeSatAI (secondary) | s2.zip, labels.zip, aerial_60m_tilia_spec.zip, geojson.zip, train/test filename lists, benchmark PDF | ~587 MB | Zenodo record 6780578 (Benchmark Archive v1.0.1) | CC BY 4.0 |
 | SemanticKITTI (validation) | data_odometry_labels.zip (sequences 00–10) | ~179 MB | semantic-kitti.org | CC BY-NC-SA 4.0 |
-| DALES 2 (primary) | 4 training tiles (.laz) | ~300 MB | Hugging Face `mbendjilali/DALES-2` | MIT |
+| DALES 2 (primary) | 6 tiles (.laz): 4 train + 2 test | ~414 MB | Hugging Face `mbendjilali/DALES-2` | MIT |
 
 Notes:
 

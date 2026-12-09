@@ -1,0 +1,86 @@
+# EcoHolo-6G — dataset configuration
+# Filled in during Week 2 (dataset selection, 10 Dec 2026).
+# See research/dataset_selection.md for the justification and
+# research/dataset_metadata.csv for the per-file acquisition record.
+seed: 42
+
+datasets:
+  primary:
+    name: DALES 2 (renovated DALES)
+    source_url: https://huggingface.co/datasets/mbendjilali/DALES-2
+    licence: MIT
+    format: LAZ (LAS 1.4, compressed)
+    # DALES 2 15-class taxonomy (dataset card). Vegetation for the Week 3
+    # classification task = classes 1 (Vegetation) + 5 (Tree).
+    classes:
+      0: Ground
+      1: Vegetation
+      2: Car
+      3: Powerline
+      4: Fence
+      5: Tree
+      6: Pick-up
+      7: Van & Truck
+      8: Heavy-duty
+      9: Utility pole
+      10: Light pole
+      11: Traffic pole
+      12: Habitat
+      13: Complex
+      14: Annex
+    vegetation_class_ids: [1, 5]
+    # Original DALES (Varney et al. 2020, DOI 10.1109/CVPRW50498.2020.00101)
+    # is the dataset named in the project report §6.1. Its official
+    # download link (go.udayton.edu/dales3d) was verified dead on
+    # 10 Dec 2026 (redirects to a generic University of Dayton page).
+    # DALES 2 (Bendjilali et al., CVPRW 2026, USM3D) is the working
+    # distribution of the same geography with re-annotated labels; the
+    # original DALES and DALES Objects papers must still be cited when
+    # comparing to prior work on that geography.
+    citation: Bendjilali et al. 2026 (DALES 2, CVPRW USM3D); Varney et al. 2020 (DALES, CVPRW)
+    downloaded_subset: 4 train tiles + 2 test tiles (of 29 train / 11 test in the release)
+  secondary:
+    name: TreeSatAI Benchmark Archive
+    source_url: https://zenodo.org/records/6780578
+    licence: CC BY 4.0
+    format: GeoTIFF image patches (aerial / Sentinel-1 / Sentinel-2) + JSON labels
+    citation: Ahlswede et al. 2023, Earth Syst. Sci. Data 15, 681-695 (DOI 10.5194/essd-15-681-2023)
+    downloaded_subset: labels.zip, s2.zip, aerial_60m_tilia_spec.zip, train/test filename lists, documentation PDF, geojson.zip
+  optional_dynamic:
+    name: 8i Voxelized Full Bodies v2 (8iVFB v2)
+    source_url: https://plenodb.jpeg.org/
+    licence: Research use per JPEG Pleno Database terms (see licence file included with the download)
+    format: PLY voxelized point-cloud sequences (10-bit)
+    # No peer-reviewed paper exists for 8iVFB (verified in Week 1).
+    # Cite the project page (JPEG Pleno Database) and the MPEG input
+    # document d'Eon et al. 2017, ISO/IEC JTC1/SC29 WG11M40059/WG1M74006.
+    citation: JPEG Pleno Database (https://plenodb.jpeg.org/); d'Eon et al. 2017, MPEG input document WG11M40059/WG1M74006
+
+# Change-detection data strategy (Week 2 decision — see
+# research/dataset_selection.md §4):
+#   (a) SYNTHETIC change applied to single-period DALES 2 tiles,
+#   clearly labelled synthetic, seed 42, with an exact ground-truth
+#   change mask. No temporally paired 3D environmental dataset exists
+#   in the reviewed literature (research gap 4).
+#   TreeSatAI Sentinel-2 multi-year patches are a complementary REAL 2D
+#   temporal signal (sanity check only, no 3D change claims).
+# Week 3 must keep these separate: vegetation classification on real
+# DALES 2 labels; change detection on synthetic DALES 2 change pairs;
+# real temporal signal only from TreeSatAI Sentinel-2 (2D).
+change_detection_strategy: synthetic_change_on_dales2
+
+paths:
+  raw_root: data/raw
+  processed_root: data/processed
+  synthetic_root: data/synthetic
+
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  split_seed: 42
+  # NOTE: the release train/test split is preserved (29 train / 11 test
+  # tiles); the validation split is carved from the train tiles only
+  # (see src/data/dataset_loader.py split_tiles, n_val_tiles=1 for the
+  # 4-tile Week 2 subset). The fractions above are the intended use,
+  # not a re-split of the published benchmark split.
