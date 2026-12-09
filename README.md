@@ -14,27 +14,8 @@ energy. The primary application is forest conservation and environmental
 degradation monitoring: deforestation, vegetation degradation, forest-cover
 changes, terrain changes and environmental hotspots.
 
-Phase 1 does **not** build the communication system. It establishes the scientific
-foundation only:
 
-> **Audience (10 Dec 2026):** this Phase 1 work is the internship/onboarding
-> project for **Dr. Saeed Hamood Alsamhi, University of Galway, Insight Centre
-> for Data Analytics** (B5G/6G, tethered-UAV coverage and beamforming, IoT, AI
-> for sustainability). Frame the report and architecture for presentation to
-> him. Do not message him — drafts only; the user sends or approves first.
-> The earlier Mumbai air-quality project is dropped and none of its data,
-> results or files are used here.
 
-- **Week 1** — structured literature review (semantic communication, holographic-type
-  communication, green 6G, multi-agent RL, environmental AI), verified research gap,
-  problem, objectives, preliminary methodology, system architecture diagram.
-- **Week 2** — dataset investigation and selection (DALES, SensatUrban, TreeSatAI,
-  SemanticKITTI, 8iVFB), acquisition pipeline, loader, integrity checks,
-  representative-sample visualisations.
-- **Week 3** — point-cloud preprocessing, environmental feature extraction,
-  preliminary vegetation classification, change detection (only claimed as real
-  temporal change detection if temporal data exists), environmental importance map,
-  evaluation.
 
 ## Repository layout
 
@@ -75,21 +56,4 @@ Ubuntu; see the notes in `requirements.txt` for version pins and the Open3D
 caveat. CPU execution is supported throughout; GPU is used automatically when
 available (`torch.cuda.is_available()`).
 
-Reproducibility: every script takes a `--seed` (default 42) and all configs live
-in `configs/`. Do not hard-code paths or hyper-parameters in code.
 
-## Week-by-week status
-
-See `research/week1_summary.md`, `research/week2_summary.md`,
-`research/week3_summary.md` for completed tasks, created files, actual outputs,
-tests run, unresolved problems and the next week's plan.
-
-## Scientific honesty rules (project standing rules)
-
-- No fabricated citations, results or datasets. Every literature entry is verified
-  against a reliable source (DOI / Crossref / publisher / arXiv).
-- Synthetic data is never presented as real environmental observations.
-- Vegetation classification is not change detection. Real temporal change detection
-  is claimed only when the selected dataset contains genuinely comparable temporal
-  observations.
-- Missing or misaligned points are never classified as deforestation.
