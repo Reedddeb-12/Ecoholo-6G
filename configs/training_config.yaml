@@ -1,0 +1,29 @@
+# EcoHolo-6G — training configuration (Week 3)
+seed: 42
+device: auto  # auto | cpu | cuda — auto picks CUDA when available
+
+model:
+  architecture: pointnet  # pointnet | pointnet2 — PointNet++ if it fits in memory/time
+  num_points: 1024        # points sampled per training sample
+  num_classes: 2          # vegetation vs non-vegetation (binary, Week 3 scope)
+  dropout: 0.3
+
+training:
+  epochs: 30
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 0.0001
+  scheduler: cosine
+  early_stopping_patience: 8
+
+evaluation:
+  metrics: [precision, recall, f1, iou, accuracy]
+  average: macro
+  save_confusion_matrix: true
+
+paths:
+  checkpoint_dir: experiments/checkpoints
+  log_dir: experiments/logs
+  results_dir: experiments/results
+  figures_dir: experiments/figures

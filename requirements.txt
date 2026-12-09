@@ -1,0 +1,35 @@
+# EcoHolo-6G Phase 1 — Python dependencies
+# Install:  pip install -r requirements.txt
+# Tested on Python 3.12 (this VM). Target machine: WSL Ubuntu, Python 3.14.
+# Pins below are versions released by Dec 2026 with Python 3.14 wheels where
+# available. If a wheel is missing for 3.14, pip will say so — do not force
+# install; see the Open3D note below.
+
+# Core scientific stack
+numpy==2.3.3
+pandas==2.3.3
+scipy==1.17.0
+scikit-learn==1.7.2
+matplotlib==3.10.7
+PyYAML==6.0.3
+tqdm==4.67.1
+
+# Deep learning (CPU build; GPU is auto-detected at runtime)
+torch==2.9.1
+
+# Point clouds
+# NOTE (Python 3.14): Open3D 0.19.0 has no official cp314 wheel yet. On 3.14,
+# either install it in a Python 3.12/3.13 venv, or leave it out — the Week 3
+# code falls back to the NumPy/SciPy implementations in src/data/pointcloud_utils.py
+# (voxel downsampling, statistical outlier removal, normals) when Open3D is
+# unavailable. The fallback is used for preprocessing only; visualisation uses
+# matplotlib in that case.
+open3d==0.19.0
+
+# Point-cloud file formats (DALES .las/.laz, SemanticKITTI .bin)
+laspy==2.6.1
+# LAZ decompression backend for laspy (optional; needed only for .laz files)
+lazrs==0.8.0
+
+# Testing
+pytest==8.4.2

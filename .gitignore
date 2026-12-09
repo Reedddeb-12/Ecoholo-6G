@@ -1,0 +1,21 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Raw and processed datasets (large binaries, re-downloadable; see research/dataset_metadata.csv)
+data/raw/
+data/processed/
+data/synthetic/
+*.laz
+*.las
+*.zip
+*.part
+
+# Hugging Face cache
+.cache/
+
+# Local experiment outputs
+experiments/checkpoints/
+experiments/logs/

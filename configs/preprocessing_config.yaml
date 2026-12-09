@@ -1,0 +1,31 @@
+# EcoHolo-6G — preprocessing configuration (Week 3)
+seed: 42
+
+preprocessing:
+  voxel_size_m: 0.5          # voxel downsampling grid size (metres)
+  outlier_nb_neighbors: 20   # statistical outlier removal: k neighbours
+  outlier_std_ratio: 2.0     # statistical outlier removal: std-dev threshold
+  normalize: true            # centre to origin, scale to unit sphere per tile
+  tile_size_m: 50.0          # spatial partitioning: square tile side (metres)
+  min_points_per_tile: 100   # drop tiles with fewer points than this
+  features:                  # only features actually present in the dataset
+    - x
+    - y
+    - z
+    - intensity
+    - height_above_ground
+
+change_detection:
+  # ChangeScore(r): difference of environmental features in region r across
+  # two observations, normalised by combined measurement uncertainty.
+  # Regions whose alignment error exceeds this threshold are excluded, never
+  # classified as deforestation.
+  max_alignment_error_m: 1.0
+  min_points_per_region: 50
+  high_importance_threshold: 0.7
+  medium_importance_threshold: 0.4
+
+importance_map:
+  levels: [low, medium, high]
+  output_format: csv          # also consumed later by the semantic encoder
+  grid_resolution_m: 10.0
