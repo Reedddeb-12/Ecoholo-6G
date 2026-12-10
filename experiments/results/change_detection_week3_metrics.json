@@ -1,0 +1,24 @@
+{
+  "5080_54400": {
+    "precision": 1.0,
+    "recall": 0.4370860927152318,
+    "f1": 0.6082949308755761,
+    "iou": 0.4370860927152318,
+    "accuracy": 0.966,
+    "tp": 66,
+    "fp": 0,
+    "fn": 85,
+    "tn": 2349,
+    "n": 2500,
+    "false_positive_rate_unchanged": 0.0,
+    "n_cells_evaluated": 2500,
+    "n_changed_true": 151,
+    "n_flagged": 66,
+    "n_excluded": 13,
+    "tile": "5080_54400",
+    "removal_fraction": 0.6,
+    "n_removed_points": 5144,
+    "n_veg_in_patches": 8487,
+    "seconds": 3.3
+  }
+}
