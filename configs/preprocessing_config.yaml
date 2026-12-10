@@ -22,10 +22,50 @@ change_detection:
   # classified as deforestation.
   max_alignment_error_m: 1.0
   min_points_per_region: 50
-  high_importance_threshold: 0.7
-  medium_importance_threshold: 0.4
+  # WEEK 4 CALIBRATED THRESHOLDS (see research/week4_summary.md §Threshold
+  # calibration). Detection: score 3.0 -> 2.0 (2-sigma significance),
+  # drop 0.10 -> 0.05. Sweep on both Week 4 test tiles (24 settings):
+  # pooled F1 0.6158 at (3.0, 0.10) -> 0.8455 at (2.0, 0.05); the
+  # F1-maximum (1.0, 0.05) = 0.9099 was REJECTED because ChangeScore 1.0
+  # is 1 combined binomial SE — indistinguishable from sampling noise
+  # in any real (noisy-registration) setting — and because on this
+  # synthetic data FP = 0 at EVERY swept setting (outside the patches
+  # delta-veg is exactly 0 by construction), so the sweep measures
+  # recall only and precision 1.0 must NOT be quoted as real-data
+  # detector precision. Importance: high 0.7 -> 0.45, medium 0.4 -> 0.30.
+  # Measured Week 3/4 score distribution (old detection thresholds):
+  # flagged cells max 0.47-0.50, median 0.35-0.41; unflagged max
+  # 0.34-0.39, p99 0.20-0.23 — so 0.7 was unreachable at 60% removal
+  # (max |dveg| 0.272 caps the magnitude term at ~0.18) and 0.4 sat
+  # inside the flagged distribution. 0.45/0.30 put high at the top of
+  # the flagged distribution and medium between the flagged median and
+  # the unflagged p99. BOTH calibrations are tied to this synthetic
+  # experiment (60% removal, 10 m cells) and must be re-validated on
+  # real temporal data before any operational use.
+  score_threshold: 2.0
+  min_veg_fraction_drop: 0.05
+  high_importance_threshold: 0.45
+  medium_importance_threshold: 0.30
 
 importance_map:
   levels: [low, medium, high]
   output_format: csv          # also consumed later by the semantic encoder
   grid_resolution_m: 10.0
+
+# Values actually used in the Week 3 run (10 Dec 2026) — recorded here
+# because they differ from a full-tile run. The six tiles hold
+# 77,435,851 points; each tile was loaded as a uniform random
+# subsample of 400,000 points (seed 42) BEFORE preprocessing, because
+# a full tile does not fit this VM's ~8 GB RAM alongside the KD-tree
+# working set. Realised per-tile subsamples: 399,186–399,804 points;
+# after SOR 381,828–386,351; after 0.5 m voxel downsampling
+# 343,859–360,116 (total 2,088,144 processed points). Full per-tile
+# counts are in experiments/results/preprocess_summary.json.
+actual_run_week3:
+  subsample_target_points_per_tile: 400000
+  subsample_seed: 42
+  total_processed_points: 2088144
+  open3d_available: false  # pip install failed twice (network/connectivity error); NumPy/SciPy fallback used
+  torch_version: 2.9.1+cpu
+  scipy_version: 1.18.1
+  scikit_learn_version: 1.10.0

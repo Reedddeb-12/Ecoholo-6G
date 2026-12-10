@@ -1,0 +1,69 @@
+{
+  "channel": "awgn",
+  "quality_variant": "nonsemantic",
+  "episodes": 50,
+  "eval_seed": 123,
+  "policies": {
+    "ROUND_ROBIN": {
+      "episodes": 50,
+      "mean_reward_per_episode": -0.976,
+      "mean_d1_db": 29.82,
+      "energy_j_per_episode": 79.46,
+      "energy_j_per_frame": 3.973,
+      "mean_latency_ms": 124.5,
+      "deadline_violation_rate": 0.347,
+      "jains_fairness": 0.9923
+    },
+    "ALWAYS_LOW": {
+      "episodes": 50,
+      "mean_reward_per_episode": 6.214,
+      "mean_d1_db": 30.44,
+      "energy_j_per_episode": 74.18,
+      "energy_j_per_frame": 3.709,
+      "mean_latency_ms": 79.7,
+      "deadline_violation_rate": 0.164,
+      "jains_fairness": 0.9924
+    },
+    "ALWAYS_HIGH": {
+      "episodes": 50,
+      "mean_reward_per_episode": -18.186,
+      "mean_d1_db": 29.37,
+      "energy_j_per_episode": 87.04,
+      "energy_j_per_frame": 4.352,
+      "mean_latency_ms": 210.9,
+      "deadline_violation_rate": 1.0,
+      "jains_fairness": 0.9931
+    },
+    "MAPPO": {
+      "episodes": 50,
+      "mean_reward_per_episode": 8.384,
+      "mean_d1_db": 32.02,
+      "energy_j_per_episode": 74.37,
+      "energy_j_per_frame": 3.718,
+      "mean_latency_ms": 66.0,
+      "deadline_violation_rate": 0.164,
+      "jains_fairness": 0.9956
+    },
+    "IPPO": {
+      "episodes": 50,
+      "mean_reward_per_episode": 8.752,
+      "mean_d1_db": 32.02,
+      "energy_j_per_episode": 74.59,
+      "energy_j_per_frame": 3.73,
+      "mean_latency_ms": 73.5,
+      "deadline_violation_rate": 0.1077,
+      "jains_fairness": 0.9956
+    },
+    "SINGLE": {
+      "episodes": 50,
+      "mean_reward_per_episode": 8.752,
+      "mean_d1_db": 32.02,
+      "energy_j_per_episode": 74.59,
+      "energy_j_per_frame": 3.73,
+      "mean_latency_ms": 73.5,
+      "deadline_violation_rate": 0.1077,
+      "jains_fairness": 0.9956
+    }
+  },
+  "paired_note": "Fresh env per policy, same seed 123: all policies see identical SNR/importance sequences (paired)."
+}

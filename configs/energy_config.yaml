@@ -1,0 +1,58 @@
+# EcoHolo-6G — energy / latency model constants (Weeks 9-12)
+# Report §8.1-8.3: E_total = E_sensing + E_preprocessing + E_encoding +
+# E_transmission + E_decoding + E_reconstruction; L_total likewise.
+# STATUS: MODEL CONSTANTS, not measured radio/hardware energy. The VM has
+# no radio and no power meter; transmission energy is computed from the
+# link model (P_tx * t_tx) and processing energy from MEASURED CPU
+# encode/decode time per block x an assumed edge-device power draw.
+# Every number that uses these constants is labelled "model-based" in
+# the week summaries and the paper. Re-measure on real hardware before
+# any deployment claim.
+seed: 42
+network:
+  n_devices: 3
+  bandwidth_hz_total: 10000000   # 10 MHz shared
+  p_tx_max_w: 1.0                # total gNB/device power budget (model)
+  p_tx_levels_w: [0.1, 0.25, 0.5]
+  noise_psd_dbm_hz: -174
+  deadline_s: 0.1                # 100 ms per-frame deadline (model)
+  episode_steps: 20
+  blocks_per_frame: 10           # blocks of 256 points transmitted per
+                                 # device per step (a sub-region of a tile;
+                                 # a full tile is ~1,300 blocks). With 1
+                                 # block/frame the link is ms-scale and
+                                 # fidelity/bandwidth choices cannot move
+                                 # latency or energy at all; with 40
+                                 # blocks/frame the measured encode/decode
+                                 # time alone (40 x ~4 ms = 160 ms) exceeds
+                                 # the 100 ms deadline for EVERY policy, so
+                                 # the reward was action-independent
+                                 # (Week 9 pilot: -26.8/episode for all
+                                 # policies). 10 blocks/frame keeps the
+                                 # deadline binding but achievable, so the
+                                 # fidelity/bandwidth trade-off is real.
+                                 # Scenario parameter, documented — not a
+                                 # measurement.
+energy_model:
+  # Fixed per-frame pipeline energies (Joules) — model assumptions for a
+  # UAV-edge device; the only MEASURED component is encode/decode time.
+  e_sensing_j_per_frame: 0.50
+  e_preprocessing_j_per_frame: 0.10
+  e_reconstruction_j_per_frame: 0.10
+  p_cpu_w_assumed: 15.0          # edge-device CPU power while encoding/decoding
+  # Encode/decode time per 256-point block is MEASURED in Week 8
+  # (experiments/results/deepjscc_timing.json) and multiplied by p_cpu_w.
+reward:
+  # R_t = a*Q - b*E - l*L - m*D + e*F, components normalised to [0,1]
+  # per step (see src/rl/env.py). Defaults; Week 11 sweeps b and l.
+  alpha_quality: 1.0
+  beta_energy: 0.5
+  lambda_latency: 0.5
+  mu_deadline: 1.0
+  eta_fairness: 0.3
+quality:
+  # Quality lookup: D1 PSNR (dB) per (fidelity, channel, SNR) — FILLED
+  # IN from the Week 8 measured sweep (experiments/results/
+  # deepjscc_snr_sweep.csv). Before Week 8 exists, the env refuses to
+  # train (it raises unless the file is present). No assumed curve.
+  lookup_csv: experiments/results/deepjscc_snr_sweep.csv

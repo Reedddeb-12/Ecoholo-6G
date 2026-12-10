@@ -1,0 +1,35 @@
+{
+  "channel": "awgn",
+  "snr_db": 10.0,
+  "n_blocks": 120,
+  "seed": 42,
+  "seconds": 10.8,
+  "summary": {
+    "nonsemantic_low": {
+      "n_blocks": 120,
+      "chamfer_mean": 0.00683,
+      "d1_psnr_db_mean": 30.86,
+      "d2_psnr_db_mean": 39.87
+    },
+    "semantic_low": {
+      "n_blocks": 120,
+      "chamfer_mean": 0.00688,
+      "d1_psnr_db_mean": 30.83,
+      "d2_psnr_db_mean": 39.92
+    },
+    "nonsemantic_pooled": {
+      "n_blocks": 120,
+      "chamfer_mean": 0.00683,
+      "d1_psnr_db_mean": 30.86,
+      "d2_psnr_db_mean": 39.87,
+      "symbols_per_block_mean": 8192.0
+    },
+    "semantic_pooled": {
+      "n_blocks": 120,
+      "chamfer_mean": 0.00688,
+      "d1_psnr_db_mean": 30.83,
+      "d2_psnr_db_mean": 39.92,
+      "symbols_per_block_mean": 4096.0
+    }
+  }
+}

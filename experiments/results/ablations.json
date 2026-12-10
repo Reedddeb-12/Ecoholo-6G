@@ -1,0 +1,76 @@
+{
+  "eval_seed": 123,
+  "episodes": 50,
+  "ablations": {
+    "A3_no_importance_agent_gnb_only": {
+      "episodes": 50,
+      "mean_reward_per_episode": 1.018,
+      "mean_d1_db": 31.37,
+      "energy_j_per_episode": 79.82,
+      "energy_j_per_frame": 3.991,
+      "mean_latency_ms": 97.1,
+      "deadline_violation_rate": 0.347,
+      "jains_fairness": 0.9958
+    },
+    "A7_users_n2": {
+      "episodes": 50,
+      "mean_reward_per_episode": 13.266,
+      "mean_d1_db": 31.13,
+      "energy_j_per_episode": 49.42,
+      "energy_j_per_frame": 2.471,
+      "mean_latency_ms": 58.1,
+      "deadline_violation_rate": 0.0,
+      "jains_fairness": 0.9962
+    },
+    "A7_users_n5": {
+      "episodes": 50,
+      "mean_reward_per_episode": -8.811,
+      "mean_d1_db": 31.79,
+      "energy_j_per_episode": 136.95,
+      "energy_j_per_frame": 6.848,
+      "mean_latency_ms": 150.3,
+      "deadline_violation_rate": 0.5794,
+      "jains_fairness": 0.9935
+    },
+    "A8_lowsnr_-5_0_5": {
+      "episodes": 50,
+      "mean_reward_per_episode": 1.718,
+      "mean_d1_db": 28.82,
+      "energy_j_per_episode": 74.79,
+      "energy_j_per_frame": 3.739,
+      "mean_latency_ms": 80.0,
+      "deadline_violation_rate": 0.347,
+      "jains_fairness": 0.9979
+    },
+    "A8_highsnr_15_20": {
+      "episodes": 50,
+      "mean_reward_per_episode": 14.068,
+      "mean_d1_db": 34.01,
+      "energy_j_per_episode": 73.96,
+      "energy_j_per_frame": 3.698,
+      "mean_latency_ms": 52.4,
+      "deadline_violation_rate": 0.0,
+      "jains_fairness": 1.0
+    },
+    "A9_hotspot": {
+      "episodes": 50,
+      "mean_reward_per_episode": 7.967,
+      "mean_d1_db": 31.19,
+      "energy_j_per_episode": 74.37,
+      "energy_j_per_frame": 3.718,
+      "mean_latency_ms": 66.0,
+      "deadline_violation_rate": 0.164,
+      "jains_fairness": 0.9952
+    },
+    "A9_uniform": {
+      "episodes": 50,
+      "mean_reward_per_episode": 7.967,
+      "mean_d1_db": 31.19,
+      "energy_j_per_episode": 74.37,
+      "energy_j_per_frame": 3.718,
+      "mean_latency_ms": 66.0,
+      "deadline_violation_rate": 0.164,
+      "jains_fairness": 0.9952
+    }
+  }
+}

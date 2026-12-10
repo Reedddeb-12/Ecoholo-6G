@@ -1,0 +1,60 @@
+{
+  "channel": "rayleigh",
+  "snr_db": 20.0,
+  "n_blocks": 60,
+  "seed": 42,
+  "mode": "stratified",
+  "seconds": 6.7,
+  "summary": {
+    "nonsemantic_high": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.01048,
+      "d1_psnr_db_mean": 29.3,
+      "d2_psnr_db_mean": 34.65
+    },
+    "nonsemantic_low": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.01071,
+      "d1_psnr_db_mean": 30.38,
+      "d2_psnr_db_mean": 36.34
+    },
+    "nonsemantic_medium": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.00956,
+      "d1_psnr_db_mean": 29.92,
+      "d2_psnr_db_mean": 35.46
+    },
+    "semantic_high": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0081,
+      "d1_psnr_db_mean": 30.42,
+      "d2_psnr_db_mean": 35.66
+    },
+    "semantic_low": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.01223,
+      "d1_psnr_db_mean": 29.79,
+      "d2_psnr_db_mean": 35.92
+    },
+    "semantic_medium": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.00945,
+      "d1_psnr_db_mean": 29.98,
+      "d2_psnr_db_mean": 35.8
+    },
+    "nonsemantic_pooled": {
+      "n_blocks": 60,
+      "chamfer_mean": 0.01025,
+      "d1_psnr_db_mean": 29.87,
+      "d2_psnr_db_mean": 35.48,
+      "symbols_per_block_mean": 8192.0
+    },
+    "semantic_pooled": {
+      "n_blocks": 60,
+      "chamfer_mean": 0.00993,
+      "d1_psnr_db_mean": 30.06,
+      "d2_psnr_db_mean": 35.8,
+      "symbols_per_block_mean": 9557.3
+    }
+  }
+}

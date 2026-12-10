@@ -1,0 +1,143 @@
+% EcoHolo-6G draft paper — IEEE conference format.
+% DRAFT for review by the user and Dr. Saeed Hamood Alsamhi (University of Galway).
+% NOT a submission. Every number traces to a measured run; the source week
+% summary / metrics file is cited in comments next to each result table.
+% Compile: pdflatex ecoholo6g_draft.tex (IEEEtran.cls is bundled in this folder).
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\begin{document}
+
+\title{EcoHolo-6G: Multi-Agent Semantic Communication for Energy-Efficient 3D Environmental Monitoring in 6G Wireless Networks}
+\author{\IEEEauthorblockN{Reeddhijit Deb}
+\IEEEauthorblockA{Department of Electronics and Telecommunication Engineering\\
+Dr.\ D.\ Y.\ Patil Institute of Technology, Pimpri, Pune, India\\
+\textit{Draft --- for review; not submitted}}}
+\maketitle
+
+\begin{abstract}
+We present EcoHolo-6G, a system that combines point-cloud vegetation classification, importance-aware DeepJSCC semantic communication, and multi-agent reinforcement learning for 3D environmental monitoring over a 6G link. A lightweight PointNet classifier trained on the DALES 2 airborne LiDAR dataset reaches 0.8785 test accuracy (vegetation F1 0.8025). An importance-aware DeepJSCC codec improves D1 PSNR on high-importance blocks by 1.72~dB over a non-semantic baseline at 10~dB AWGN, and a low-fidelity semantic codec ties the medium-fidelity baseline at half the symbols. A MAPPO scheduler (1 gNB, 3 devices) beats fixed Round Robin scheduling by 8.96 reward points on AWGN and 10.00 on Rayleigh, and outperforms independent PPO under Rayleigh fading, but not on AWGN. We report honestly where the design does not deliver: no learned policy adapts fidelity by SNR, importance awareness adds nothing measurable at the system level, the energy term in the reward is inert in the modelled regime, and G-PCC/V-PCC baselines are unmeasured for lack of reference encoders.
+\end{abstract}
+
+\begin{IEEEkeywords}
+semantic communication, DeepJSCC, point clouds, multi-agent reinforcement learning, MAPPO, 6G, environmental monitoring
+\end{IEEEkeywords}
+
+\section{Introduction}
+Environmental monitoring from 3D LiDAR point clouds---forest canopy structure, vegetation change, habitat mapping---is bandwidth-hungry: a single airborne tile carries tens of millions of points. 6G networks promise the capacity, but transmitting raw point clouds from many field devices is neither energy- nor latency-efficient. Semantic communication transmits task-relevant features instead of raw data, and multi-agent reinforcement learning can coordinate who transmits what, at which fidelity, over shared spectrum. EcoHolo-6G combines three ideas: (i) an environmental importance map derived from point-cloud classification and change detection, (ii) an importance-aware DeepJSCC encoder/decoder with three fidelity levels, and (iii) a MAPPO controller with centralised training and decentralised execution (CTDE) allocating bandwidth and power across devices. This draft reports a complete 16-week implementation and evaluation on CPU-only hardware, with every number measured and every negative result kept.
+
+\section{System Model}
+One gNB serves three devices. Each device senses a 256-point block, classifies it, and transmits a DeepJSCC latent at a fidelity chosen by its Semantic Transmission Agent; the gNB's Resource Allocation Agent splits 10~MHz of bandwidth and selects transmit power. Blocks are drawn from a measured importance distribution (low 97.5\%, medium 2.1\%, high 0.4\%). The per-step reward is $R_t=\alpha Q-\beta E-\lambda L-\mu D+\eta F$ with $\alpha{=}1.0$, $\beta{=}0.5$, $\lambda{=}0.5$, $\mu{=}1.0$, $\eta{=}0.3$ (quality, energy, latency, deadline violation, Jain's fairness).
+
+\section{Environmental AI: Classification and Change Detection}
+We use DALES 2 (6 airborne LiDAR tiles, 77,435,851 points, 15 classes; 4 train, 2 test). Each tile is a uniform random 400k-point subsample (seed 42); 2,088,144 points are processed in total (2.7\% of the dataset)---we do not claim a 77M-point training run. A lightweight PointNet (not PointNet++; a local-aggregation pilot was worse at matched budget) is trained 12 epochs on 256-point blocks. Test results (692,394 points, both test tiles) are in Table~\ref{tab:class}.
+
+\begin{table}[t]
+\centering
+\caption{PointNet classifier, test set (Week 4).}
+\label{tab:class}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & Precision & Recall & F1 & IoU \\
+\midrule
+Vegetation & 0.786 & 0.820 & 0.803 & 0.670 \\
+Non-vegetation & 0.921 & 0.904 & 0.912 & 0.839 \\
+Macro average & 0.853 & 0.862 & 0.857 & 0.754 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Source: experiments/results/week4_pointnet_metrics.json; research/week4_summary.md
+Overall accuracy is 0.8785. Error analysis shows the classifier is effectively a height classifier with a soft boundary near 1--2~m: vegetation miss rate is 0.99 below 0.5~m height-above-ground and 0.07 above 5~m (Week 5).
+
+Change detection uses \emph{synthetic} change: 60\% vegetation removal in two declared $100\times100$~m patches per test tile (seed 42), with an exact ground-truth mask. It is labelled synthetic throughout and never presented as real deforestation. At calibrated thresholds (ChangeScore 2.0, $|\Delta\text{veg}|$ 0.05) pooled precision is 1.0000---an artefact of the construction, since false positives are exactly zero outside the patches by design---recall 0.7323, F1 0.8455, cell accuracy 0.986. Importance thresholds (high 0.45, medium 0.30) are calibrated on the same synthetic experiment and must be re-validated on real temporal data.
+
+\section{Importance-Aware DeepJSCC}
+The encoder maps each 256-point block to a latent (64/32/16 symbols/point for high/medium/low fidelity), with per-block power normalisation; the decoder reconstructs xyz. The semantic variant weights the Chamfer loss by cell importance (3/2/1); the non-semantic baseline is identical but uniform-weighted and fixed at medium fidelity. Models are trained on spatially local blocks (a scattered-block pilot showed a distribution shift to Chamfer 0.14--0.25 on local blocks and was discarded). Quality is measured by Chamfer distance, D1 and D2 PSNR (D2 uses PCA normals---an approximation, not MPEG reference software).
+
+\begin{table}[t]
+\centering
+\caption{DeepJSCC D1 PSNR (dB) at 10~dB, stratified 120 blocks (Week 7).}
+\label{tab:deepjscc}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Block level & Semantic & Non-sem.\ (medium) & $\Delta$ \\
+\midrule
+High & 32.37 & 30.65 & +1.72 \\
+Medium & 31.05 & 31.06 & $-$0.01 \\
+Low & 30.77 & 31.78 & $-$1.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Source: experiments/results/deepjscc_snr_sweep.csv; research/week7_summary.md, week8_summary.md
+The semantic advantage is concentrated on high-importance blocks and grows with SNR (+0.86~dB at $-5$~dB to +1.95~dB at 20~dB AWGN). Deployment-weighted (97.5\% low blocks), the semantic system trades $\sim$1~dB average D1 for 48.4\% fewer symbols (4,229 vs 8,192 per block). Rayleigh fading costs $\sim$2.5~dB D1 at 10~dB with no CSI or equalisation, and saturates above 10~dB. Per-block latency at 10~dB medium is $\approx$4.1~ms (encode 1.76 + transmit 0.95 + decode 1.40~ms).
+
+\section{MAPPO Resource Allocation}
+Three agent types---Environmental Importance, Semantic Transmission (per device), Green Resource Allocation (gNB)---are trained as MAPPO (CTDE), Independent PPO, and Single-Agent PPO (300 episodes, 20 steps, 10 blocks/frame). Evaluation is paired (fresh environment per policy, same seed 123, 50 episodes). Results are in Table~\ref{tab:rl} and Fig.~\ref{fig:baselines}.
+
+\begin{table*}[t]
+\centering
+\caption{Full baseline comparison (50 episodes, seed 123). G-PCC/V-PCC not measured---see text.}
+\label{tab:rl}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Baseline & Reward/ep & D1 (dB) & Energy/frame & Latency & Viol. & Jain \\
+\midrule
+\multicolumn{7}{c}{\textit{AWGN}} \\
+MAPPO (proposed) & 7.97 & 31.19 & 3.718 J & 66.0 ms & 0.164 & 0.9952 \\
+Single-Agent PPO & 8.34 & 31.19 & 3.719 J & 89.8 ms & 0.191 & 0.9917 \\
+Independent PPO & 8.34 & 31.19 & 3.730 J & 73.5 ms & 0.108 & 0.9952 \\
+Round Robin & $-$0.99 & 29.79 & 3.973 J & 124.5 ms & 0.347 & 0.9921 \\
+Non-sem.\ DeepJSCC + RR & $-$0.98 & 29.82 & 3.973 J & 124.5 ms & 0.347 & 0.9923 \\
+\midrule
+\multicolumn{7}{c}{\textit{Rayleigh}} \\
+MAPPO (proposed) & 8.08 & 28.55 & 3.725 J & 70.5 ms & 0.070 & 0.9986 \\
+Single-Agent PPO & 7.77 & 28.55 & 3.727 J & 71.5 ms & 0.081 & 0.9986 \\
+Independent PPO & 7.04 & 28.55 & 3.729 J & 73.5 ms & 0.108 & 0.9986 \\
+Round Robin & $-$1.92 & 27.87 & 3.973 J & 124.5 ms & 0.347 & 0.9969 \\
+Non-sem.\ DeepJSCC + RR & $-$1.89 & 27.93 & 3.973 J & 124.5 ms & 0.347 & 0.9969 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% Source: experiments/results/rl_eval_awgn.json, rl_eval_rayleigh.json,
+% rl_eval_awgn_nonsemantic.json, rl_eval_rayleigh_nonsemantic.json; research/week12_summary.md
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../experiments/figures/fig_baselines.png}
+\caption{Mean reward per episode: MAPPO vs baselines on AWGN and Rayleigh.}
+\label{fig:baselines}
+\end{figure}
+
+MAPPO beats Round Robin by +8.96 (AWGN) and +10.00 (Rayleigh) reward points, but the gap is a scheduling gain, not a semantic-coding gain: semantic and non-semantic Round Robin are nearly identical ($-$0.99 vs $-$0.98). All learned policies choose low fidelity 100\% of the time at every SNR---no SNR-adaptive switching was learned, an open problem. MAPPO beats IPPO/SINGLE only on Rayleigh; on AWGN they beat it (8.34 vs 7.97). Energy per frame barely differs across policies (3.71--3.97~J): fixed sensing/processing terms dominate (57\% fixed, 43\% encode/decode CPU, $\sim$1\% transmission).
+
+\section{Ablations}
+All ten ablations from the project plan were run (Fig.~\ref{fig:ablations}). Headlines: removing adaptive compression costs $\sim$9 reward points (fixed medium: $-$0.99); removing the importance agent (gNB only, fixed medium) costs $\sim$7 (1.02); removing latency constraints collapses the policy (1.27, violations 0.319); removing energy constraints changes nothing (8.18 vs 7.97, energy/frame +0.7\%); the system scales to N=2 trivially (13.27, zero violations) and saturates at N=5 ($-$8.81, violations 0.579); low-SNR-only operation gives 1.72 vs 14.07 at high SNR. Ablation 9 (importance distribution) shows exactly zero change---an environment limitation, not robustness: quality is keyed by chosen fidelity, not by block level, so the distribution cannot move the reward.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../experiments/figures/fig_ablations.png}
+\caption{Ablation results vs full MAPPO (7.97, dashed).}
+\label{fig:ablations}
+\end{figure}
+
+\section{Contributions and Limitations}
+Validated against the evidence: (1) importance-aware semantic communication is supported at the \emph{link} level (+1.72~dB on high-importance blocks) but not at the system level (a nonsemantic-trained MAPPO scores 8.24 vs 7.97 on the semantic environment); (2) cooperative MAPPO allocation is supported under Rayleigh fading only; (3) energy-constrained optimisation is not demonstrated---the energy model and accounting are delivered, but the reward's energy term is inert (transmission $\sim$1\% of frame energy); (4) the environmental digital twin is a pipeline, not a twin: reconstruction and change analysis exist as separate offline experiments with no closed-loop integration. Further limitations: G-PCC and V-PCC baselines are unmeasured (no reference encoders on the CPU-only VM; a voxel-quantisation proxy was built and rejected as non-comparable); change-detection precision is a synthetic-construction artefact; D2 uses PCA normals; no ns-3/5G-LENA validation; no CSI/equalisation.
+
+\section{Conclusion}
+EcoHolo-6G delivers a measured importance-aware DeepJSCC codec, a MAPPO scheduler that decisively beats fixed scheduling and wins under fading, and complete energy/latency accounting for 3D environmental monitoring over 6G. Its honest limits---no learned fidelity adaptation, no system-level importance gain, no energy optimisation in this regime---define the next iteration: fidelity switching by SNR and importance, a quality model keyed by block level, and reference-codec baselines.
+
+\begin{thebibliography}{9}
+\bibitem{dales2} DALES 2 dataset, Hugging Face (MIT licence), 6 tiles, 77,435,851 points.
+\bibitem{treesatai} TreeSatAI dataset, Zenodo 6780578 (CC BY 4.0), 50,381 triplets.
+\bibitem{patriciello} C.~Patriciello et al., ``5G-LENA,'' 2019.
+\end{thebibliography}
+% Full bibliography: research/references.bib (28 verified entries, Week 1).
+% This draft cites only the datasets and tools directly measured here; the
+% full reference list is expanded at submission time from references.bib.
+
+\end{document}

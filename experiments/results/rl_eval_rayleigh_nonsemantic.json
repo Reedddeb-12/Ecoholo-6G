@@ -1,0 +1,69 @@
+{
+  "channel": "rayleigh",
+  "quality_variant": "nonsemantic",
+  "episodes": 50,
+  "eval_seed": 123,
+  "policies": {
+    "ROUND_ROBIN": {
+      "episodes": 50,
+      "mean_reward_per_episode": -1.893,
+      "mean_d1_db": 27.93,
+      "energy_j_per_episode": 79.46,
+      "energy_j_per_frame": 3.973,
+      "mean_latency_ms": 124.5,
+      "deadline_violation_rate": 0.347,
+      "jains_fairness": 0.9969
+    },
+    "ALWAYS_LOW": {
+      "episodes": 50,
+      "mean_reward_per_episode": 5.176,
+      "mean_d1_db": 28.31,
+      "energy_j_per_episode": 74.18,
+      "energy_j_per_frame": 3.709,
+      "mean_latency_ms": 79.7,
+      "deadline_violation_rate": 0.164,
+      "jains_fairness": 0.9968
+    },
+    "ALWAYS_HIGH": {
+      "episodes": 50,
+      "mean_reward_per_episode": -19.144,
+      "mean_d1_db": 27.41,
+      "energy_j_per_episode": 87.04,
+      "energy_j_per_frame": 4.352,
+      "mean_latency_ms": 210.9,
+      "deadline_violation_rate": 1.0,
+      "jains_fairness": 0.9972
+    },
+    "MAPPO": {
+      "episodes": 50,
+      "mean_reward_per_episode": 8.436,
+      "mean_d1_db": 29.26,
+      "energy_j_per_episode": 74.5,
+      "energy_j_per_frame": 3.725,
+      "mean_latency_ms": 70.5,
+      "deadline_violation_rate": 0.0703,
+      "jains_fairness": 0.9988
+    },
+    "IPPO": {
+      "episodes": 50,
+      "mean_reward_per_episode": 7.393,
+      "mean_d1_db": 29.26,
+      "energy_j_per_episode": 74.59,
+      "energy_j_per_frame": 3.729,
+      "mean_latency_ms": 73.5,
+      "deadline_violation_rate": 0.1077,
+      "jains_fairness": 0.9988
+    },
+    "SINGLE": {
+      "episodes": 50,
+      "mean_reward_per_episode": 8.128,
+      "mean_d1_db": 29.26,
+      "energy_j_per_episode": 74.53,
+      "energy_j_per_frame": 3.727,
+      "mean_latency_ms": 71.5,
+      "deadline_violation_rate": 0.0807,
+      "jains_fairness": 0.9988
+    }
+  },
+  "paired_note": "Fresh env per policy, same seed 123: all policies see identical SNR/importance sequences (paired)."
+}

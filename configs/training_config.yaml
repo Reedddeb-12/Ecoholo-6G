@@ -9,13 +9,22 @@ model:
   dropout: 0.3
 
 training:
-  epochs: 30
+  epochs: 12
+  # NOTE (Week 3, 10 Dec 2026): 12 epochs is the value actually run on
+  # this CPU-only VM (898.3 s for 12 epochs, ~75 s/epoch). The 30 in the
+  # original config is the full-budget value for a GPU run; it was not
+  # run here. Best val accuracy was reached at epoch 4 (0.8826) and
+  # val accuracy plateaued afterwards, so 12 epochs was sufficient.
   batch_size: 16
   learning_rate: 0.001
   optimizer: adam
   weight_decay: 0.0001
   scheduler: cosine
   early_stopping_patience: 8
+  # Blocks actually used (Week 3): 800 train / 200 val blocks of 1024
+  # points; Week 4 uses the same block counts on all 4 train tiles.
+  n_train_blocks: 800
+  n_val_blocks: 200
 
 evaluation:
   metrics: [precision, recall, f1, iou, accuracy]

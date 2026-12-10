@@ -1,0 +1,20 @@
+{
+  "per_fidelity": {
+    "high": {
+      "encode_s_per_block": 0.00279,
+      "decode_s_per_block": 0.00195
+    },
+    "medium": {
+      "encode_s_per_block": 0.00278,
+      "decode_s_per_block": 0.00125
+    },
+    "low": {
+      "encode_s_per_block": 0.00228,
+      "decode_s_per_block": 0.00123
+    }
+  },
+  "encode_s_per_block": 0.00278,
+  "decode_s_per_block": 0.00125,
+  "measured": "CPU VM, torch 2.9.1+cpu, batch-8 amortised, 256-point blocks, 5 warmup + 50 timed batches",
+  "note": "processing energy = (enc+dec) * blocks_per_frame * 15 W assumed edge CPU"
+}

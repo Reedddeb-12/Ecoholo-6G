@@ -1,0 +1,82 @@
+{
+  "seconds": 1.8,
+  "n_blocks": 60,
+  "ldpc_overhead": 1.25,
+  "summary": {
+    "8bit_high": {
+      "n_blocks": 20,
+      "chamfer_mean": 2e-05,
+      "d1_psnr_db_mean": 56.16,
+      "d2_psnr_db_mean": 59.87
+    },
+    "8bit_low": {
+      "n_blocks": 20,
+      "chamfer_mean": 3e-05,
+      "d1_psnr_db_mean": 56.28,
+      "d2_psnr_db_mean": 64.69
+    },
+    "8bit_medium": {
+      "n_blocks": 20,
+      "chamfer_mean": 2e-05,
+      "d1_psnr_db_mean": 56.3,
+      "d2_psnr_db_mean": 61.06
+    },
+    "10bit_high": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 68.15,
+      "d2_psnr_db_mean": 71.82
+    },
+    "10bit_low": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 68.29,
+      "d2_psnr_db_mean": 76.61
+    },
+    "10bit_medium": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 68.3,
+      "d2_psnr_db_mean": 73.2
+    },
+    "12bit_high": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 80.31,
+      "d2_psnr_db_mean": 84.08
+    },
+    "12bit_low": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 80.31,
+      "d2_psnr_db_mean": 88.6
+    },
+    "12bit_medium": {
+      "n_blocks": 20,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 80.27,
+      "d2_psnr_db_mean": 85.09
+    },
+    "8bit_pooled": {
+      "n_blocks": 60,
+      "chamfer_mean": 2e-05,
+      "d1_psnr_db_mean": 56.24,
+      "d2_psnr_db_mean": 61.88,
+      "bits_per_block": 7680
+    },
+    "10bit_pooled": {
+      "n_blocks": 60,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 68.25,
+      "d2_psnr_db_mean": 73.88,
+      "bits_per_block": 9600
+    },
+    "12bit_pooled": {
+      "n_blocks": 60,
+      "chamfer_mean": 0.0,
+      "d1_psnr_db_mean": 80.3,
+      "d2_psnr_db_mean": 85.93,
+      "bits_per_block": 11520
+    }
+  }
+}

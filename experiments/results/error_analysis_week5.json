@@ -1,0 +1,187 @@
+{
+  "checkpoint": "experiments/checkpoints/pointnet_week4.pt",
+  "seed": 42,
+  "per_original_class": {
+    "0": {
+      "class": "Ground",
+      "n": 330169,
+      "errors": 770,
+      "is_vegetation": false,
+      "error_rate": 0.0023
+    },
+    "1": {
+      "class": "Vegetation",
+      "n": 31886,
+      "errors": 15454,
+      "is_vegetation": true,
+      "error_rate": 0.4847
+    },
+    "2": {
+      "class": "Car",
+      "n": 5423,
+      "errors": 2669,
+      "is_vegetation": false,
+      "error_rate": 0.4922
+    },
+    "4": {
+      "class": "Fence",
+      "n": 3098,
+      "errors": 1545,
+      "is_vegetation": false,
+      "error_rate": 0.4987
+    },
+    "5": {
+      "class": "Tree",
+      "n": 176636,
+      "errors": 22153,
+      "is_vegetation": true,
+      "error_rate": 0.1254
+    },
+    "6": {
+      "class": "Pick-up",
+      "n": 1308,
+      "errors": 868,
+      "is_vegetation": false,
+      "error_rate": 0.6636
+    },
+    "7": {
+      "class": "Van & Truck",
+      "n": 627,
+      "errors": 384,
+      "is_vegetation": false,
+      "error_rate": 0.6124
+    },
+    "8": {
+      "class": "Heavy-duty",
+      "n": 38,
+      "errors": 24,
+      "is_vegetation": false,
+      "error_rate": 0.6316
+    },
+    "9": {
+      "class": "Utility pole",
+      "n": 4,
+      "errors": 2,
+      "is_vegetation": false,
+      "error_rate": 0.5
+    },
+    "10": {
+      "class": "Light pole",
+      "n": 5,
+      "errors": 0,
+      "is_vegetation": false,
+      "error_rate": 0.0
+    },
+    "11": {
+      "class": "Traffic pole",
+      "n": 5,
+      "errors": 5,
+      "is_vegetation": false,
+      "error_rate": 1.0
+    },
+    "12": {
+      "class": "Habitat",
+      "n": 131531,
+      "errors": 38368,
+      "is_vegetation": false,
+      "error_rate": 0.2917
+    },
+    "13": {
+      "class": "Complex",
+      "n": 8417,
+      "errors": 649,
+      "is_vegetation": false,
+      "error_rate": 0.0771
+    },
+    "14": {
+      "class": "Annex",
+      "n": 3247,
+      "errors": 1229,
+      "is_vegetation": false,
+      "error_rate": 0.3785
+    }
+  },
+  "hag_bands": [
+    {
+      "tile": "5080_54400",
+      "hag_m": "0-0.5",
+      "veg_n": 3348,
+      "veg_miss_rate": 0.9949,
+      "nonveg_n": 80101,
+      "nonveg_false_alarm_rate": 0.0002
+    },
+    {
+      "tile": "5080_54400",
+      "hag_m": "0.5-1.0",
+      "veg_n": 3250,
+      "veg_miss_rate": 0.7631,
+      "nonveg_n": 2725,
+      "nonveg_false_alarm_rate": 0.1578
+    },
+    {
+      "tile": "5080_54400",
+      "hag_m": "1.0-2.0",
+      "veg_n": 9217,
+      "veg_miss_rate": 0.3752,
+      "nonveg_n": 4892,
+      "nonveg_false_alarm_rate": 0.5705
+    },
+    {
+      "tile": "5080_54400",
+      "hag_m": "2.0-5.0",
+      "veg_n": 25921,
+      "veg_miss_rate": 0.302,
+      "nonveg_n": 28168,
+      "nonveg_false_alarm_rate": 0.4395
+    },
+    {
+      "tile": "5080_54400",
+      "hag_m": "5.0-40.0",
+      "veg_n": 64587,
+      "veg_miss_rate": 0.1116,
+      "nonveg_n": 52494,
+      "nonveg_false_alarm_rate": 0.1542
+    },
+    {
+      "tile": "5135_54430",
+      "hag_m": "0-0.5",
+      "veg_n": 2141,
+      "veg_miss_rate": 0.9879,
+      "nonveg_n": 88174,
+      "nonveg_false_alarm_rate": 0.0013
+    },
+    {
+      "tile": "5135_54430",
+      "hag_m": "0.5-1.0",
+      "veg_n": 2388,
+      "veg_miss_rate": 0.7483,
+      "nonveg_n": 5332,
+      "nonveg_false_alarm_rate": 0.1365
+    },
+    {
+      "tile": "5135_54430",
+      "hag_m": "1.0-2.0",
+      "veg_n": 5854,
+      "veg_miss_rate": 0.3138,
+      "nonveg_n": 6020,
+      "nonveg_false_alarm_rate": 0.5658
+    },
+    {
+      "tile": "5135_54430",
+      "hag_m": "2.0-5.0",
+      "veg_n": 16534,
+      "veg_miss_rate": 0.2436,
+      "nonveg_n": 16240,
+      "nonveg_false_alarm_rate": 0.4456
+    },
+    {
+      "tile": "5135_54430",
+      "hag_m": "5.0-40.0",
+      "veg_n": 74076,
+      "veg_miss_rate": 0.0314,
+      "nonveg_n": 41969,
+      "nonveg_false_alarm_rate": 0.2694
+    }
+  ],
+  "seconds": 23.4
+}
