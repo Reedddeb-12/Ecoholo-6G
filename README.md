@@ -2,8 +2,7 @@
 
 **Multi-Agent Semantic Communication for Energy-Efficient 3D Environmental Monitoring in 6G Wireless Networks**
 
-Phase 1 — Research Foundation, Dataset Preparation and Environmental Intelligence
-(Weeks 1–3 of the project plan).
+
 
 ## What this is
 
